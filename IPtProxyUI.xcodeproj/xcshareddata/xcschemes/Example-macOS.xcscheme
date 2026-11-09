@@ -16,7 +16,8 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "A0A15D1829BB80140084B046"
-               BuildableName = "IPtProxyUI_Mac_Example.app"
+               BuildableName = "Example-macOS.app"
+               BlueprintName = "Example-macOS"
                ReferencedContainer = "container:IPtProxyUI.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
@@ -45,7 +46,8 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "A0A15D1829BB80140084B046"
-            BuildableName = "IPtProxyUI_Mac_Example.app"
+            BuildableName = "Example-macOS.app"
+            BlueprintName = "Example-macOS"
             ReferencedContainer = "container:IPtProxyUI.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
@@ -61,7 +63,8 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "A0A15D1829BB80140084B046"
-            BuildableName = "IPtProxyUI_Mac_Example.app"
+            BuildableName = "Example-macOS.app"
+            BlueprintName = "Example-macOS"
             ReferencedContainer = "container:IPtProxyUI.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>

@@ -32,7 +32,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		607FACD01AFB9204008FA782 /* IPtProxyUI_Example.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = IPtProxyUI_Example.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		607FACD01AFB9204008FA782 /* Example-iOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Example-iOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		607FACD41AFB9204008FA782 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		607FACD51AFB9204008FA782 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		607FACD71AFB9204008FA782 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
@@ -121,7 +121,7 @@
 		A064C2F12F2A49AA00C7FCF2 /* uk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = uk; path = uk.lproj/Main.strings; sourceTree = "<group>"; };
 		A064C2F32F2A49AB00C7FCF2 /* vi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = vi; path = vi.lproj/Main.strings; sourceTree = "<group>"; };
 		A07FDD9730755786004FF9D9 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
-		A0A15D1929BB80140084B046 /* IPtProxyUI_Mac_Example.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = IPtProxyUI_Mac_Example.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A0A15D1929BB80140084B046 /* Example-macOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Example-macOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		A0A15D1B29BB80140084B046 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		A0A15D1D29BB80140084B046 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
 		A0A15D2229BB80150084B046 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
@@ -187,8 +187,8 @@
 				A0C4C8143078FB480077EABC /* update-bridges.swift */,
 				A0C4C8803078FD1E0077EABC /* Sources */,
 				A0C4C80F3078FB480077EABC /* docs */,
-				607FACD21AFB9204008FA782 /* Example for IPtProxyUI */,
-				A0A15D1A29BB80140084B046 /* IPtProxyUI_Mac */,
+				607FACD21AFB9204008FA782 /* Example-iOS */,
+				A0A15D1A29BB80140084B046 /* Example-macOS */,
 				607FACE81AFB9204008FA782 /* Tests */,
 				607FACD11AFB9204008FA782 /* Products */,
 				CC39ABCBA558491E11F37D96 /* Frameworks */,
@@ -199,14 +199,14 @@
 		607FACD11AFB9204008FA782 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				607FACD01AFB9204008FA782 /* IPtProxyUI_Example.app */,
+				607FACD01AFB9204008FA782 /* Example-iOS.app */,
 				607FACE51AFB9204008FA782 /* IPtProxyUI_Tests.xctest */,
-				A0A15D1929BB80140084B046 /* IPtProxyUI_Mac_Example.app */,
+				A0A15D1929BB80140084B046 /* Example-macOS.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		607FACD21AFB9204008FA782 /* Example for IPtProxyUI */ = {
+		607FACD21AFB9204008FA782 /* Example-iOS */ = {
 			isa = PBXGroup;
 			children = (
 				607FACD51AFB9204008FA782 /* AppDelegate.swift */,
@@ -216,8 +216,7 @@
 				607FACDE1AFB9204008FA782 /* LaunchScreen.xib */,
 				607FACD31AFB9204008FA782 /* Supporting Files */,
 			);
-			name = "Example for IPtProxyUI";
-			path = IPtProxyUI;
+			path = "Example-iOS";
 			sourceTree = "<group>";
 		};
 		607FACD31AFB9204008FA782 /* Supporting Files */ = {
@@ -245,14 +244,14 @@
 			name = "Supporting Files";
 			sourceTree = "<group>";
 		};
-		A0A15D1A29BB80140084B046 /* IPtProxyUI_Mac */ = {
+		A0A15D1A29BB80140084B046 /* Example-macOS */ = {
 			isa = PBXGroup;
 			children = (
 				A0A15D1B29BB80140084B046 /* AppDelegate.swift */,
 				A0A15D1D29BB80140084B046 /* ViewController.swift */,
 				A0A15D2129BB80150084B046 /* Main.storyboard */,
 			);
-			path = IPtProxyUI_Mac;
+			path = "Example-macOS";
 			sourceTree = "<group>";
 		};
 		CC39ABCBA558491E11F37D96 /* Frameworks */ = {
@@ -268,9 +267,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		607FACCF1AFB9204008FA782 /* IPtProxyUI_Example */ = {
+		607FACCF1AFB9204008FA782 /* Example-iOS */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 607FACEF1AFB9204008FA782 /* Build configuration list for PBXNativeTarget "IPtProxyUI_Example" */;
+			buildConfigurationList = 607FACEF1AFB9204008FA782 /* Build configuration list for PBXNativeTarget "Example-iOS" */;
 			buildPhases = (
 				607FACCC1AFB9204008FA782 /* Sources */,
 				A0C4C881307904B90077EABC /* Update Bridges */,
@@ -281,12 +280,12 @@
 			);
 			dependencies = (
 			);
-			name = IPtProxyUI_Example;
+			name = "Example-iOS";
 			packageProductDependencies = (
 				A0C4C8163078FC460077EABC /* IPtProxyUI-iOS */,
 			);
 			productName = IPtProxyUI;
-			productReference = 607FACD01AFB9204008FA782 /* IPtProxyUI_Example.app */;
+			productReference = 607FACD01AFB9204008FA782 /* Example-iOS.app */;
 			productType = "com.apple.product-type.application";
 		};
 		607FACE41AFB9204008FA782 /* IPtProxyUI_Tests */ = {
@@ -310,9 +309,9 @@
 			productReference = 607FACE51AFB9204008FA782 /* IPtProxyUI_Tests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		A0A15D1829BB80140084B046 /* IPtProxyUI_Mac_Example */ = {
+		A0A15D1829BB80140084B046 /* Example-macOS */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A0A15D2529BB80150084B046 /* Build configuration list for PBXNativeTarget "IPtProxyUI_Mac_Example" */;
+			buildConfigurationList = A0A15D2529BB80150084B046 /* Build configuration list for PBXNativeTarget "Example-macOS" */;
 			buildPhases = (
 				A0A15D1529BB80140084B046 /* Sources */,
 				A0C4C882307907020077EABC /* Update Bridges */,
@@ -323,12 +322,12 @@
 			);
 			dependencies = (
 			);
-			name = IPtProxyUI_Mac_Example;
+			name = "Example-macOS";
 			packageProductDependencies = (
 				A0C4C8183078FC460077EABC /* IPtProxyUI-macOS */,
 			);
 			productName = IPtProxyUI_Mac_Example;
-			productReference = A0A15D1929BB80140084B046 /* IPtProxyUI_Mac_Example.app */;
+			productReference = A0A15D1929BB80140084B046 /* Example-macOS.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -413,9 +412,9 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				607FACCF1AFB9204008FA782 /* IPtProxyUI_Example */,
+				607FACCF1AFB9204008FA782 /* Example-iOS */,
 				607FACE41AFB9204008FA782 /* IPtProxyUI_Tests */,
-				A0A15D1829BB80140084B046 /* IPtProxyUI_Mac_Example */,
+				A0A15D1829BB80140084B046 /* Example-macOS */,
 			);
 		};
 /* End PBXProject section */
@@ -521,7 +520,7 @@
 /* Begin PBXTargetDependency section */
 		607FACE71AFB9204008FA782 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 607FACCF1AFB9204008FA782 /* IPtProxyUI_Example */;
+			target = 607FACCF1AFB9204008FA782 /* Example-iOS */;
 			targetProxy = 607FACE61AFB9204008FA782 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -752,7 +751,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Manual;
 				DEVELOPMENT_TEAM = "";
-				INFOPLIST_FILE = IPtProxyUI/Info.plist;
+				INFOPLIST_FILE = "Example-iOS/Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -776,7 +775,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Manual;
 				DEVELOPMENT_TEAM = "";
-				INFOPLIST_FILE = IPtProxyUI/Info.plist;
+				INFOPLIST_FILE = "Example-iOS/Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -945,7 +944,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		607FACEF1AFB9204008FA782 /* Build configuration list for PBXNativeTarget "IPtProxyUI_Example" */ = {
+		607FACEF1AFB9204008FA782 /* Build configuration list for PBXNativeTarget "Example-iOS" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				607FACF01AFB9204008FA782 /* Debug */,
@@ -963,7 +962,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A0A15D2529BB80150084B046 /* Build configuration list for PBXNativeTarget "IPtProxyUI_Mac_Example" */ = {
+		A0A15D2529BB80150084B046 /* Build configuration list for PBXNativeTarget "Example-macOS" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A0A15D2629BB80150084B046 /* Debug */,
