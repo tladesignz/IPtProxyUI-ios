@@ -64,7 +64,7 @@ Task {
 	let response: Data
 
 	do {
-		response = try await URLSession.shared.apiTask(with: moatRequest!)
+		response = try await URLSession.shared.api(for: moatRequest!)
 	}
 	catch {
 		print(error)
@@ -90,7 +90,7 @@ Task {
 		let data: Data
 
 		do {
-			data = try await URLSession.shared.apiTask(with:
+			data = try await URLSession.shared.api(for:
 					.init(url: dnsSource.appendingPathComponent(country).appendingPathExtension(dnsFileExt)))
 		}
 		catch {
