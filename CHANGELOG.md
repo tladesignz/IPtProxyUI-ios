@@ -1,5 +1,13 @@
 # IPtProxyUI
 
+## 6.1.0
+- Updated IPtProxy:
+  - Updated Lyrebird to version 0.10.0.
+  - Updated Snowflake to version 2.15.3.
+  - Added debug symbols so App Store stops complaining.
+- Moved locales `hu_HU` to `hu` and `tr_TR` to `tr` to finally get rid of these overly specific identifiers. Will only be reintroduced, if other variants become available.
+- Reworked `URLSession.apiTask(with:)` to fully make use of async/await. Dropped callback version. Renamed to `URLSession.api(for.)` to match other `URLSession` async methods. 
+
 ## 6.0.0
 - Dropped CocoaPods support, as it's heavily deprecated.
 - Fixed preliminary SPM support.
