@@ -9,60 +9,60 @@ import Foundation
 
 public extension URL {
 
-	var hostPort: String? {
-		var value: String?
+    var hostPort: String? {
+        var value: String?
 
-		if let host = host, !host.isEmpty {
-			value = host
+        if let host = host, !host.isEmpty {
+            value = host
 
-			if let port = port {
-				value?.append(":\(port)")
-			}
-		}
+            if let port = port {
+                value?.append(":\(port)")
+            }
+        }
 
-		return value
-	}
+        return value
+    }
 
-	var proxyDict: [AnyHashable: Any]? {
-		guard let host, !host.isEmpty, let port else {
-			return nil
-		}
+    var proxyDict: [AnyHashable: Any]? {
+        guard let host, !host.isEmpty, let port else {
+            return nil
+        }
 
-		var dict: [AnyHashable: Any] = [:]
+        var dict: [AnyHashable: Any] = [:]
 
-		switch scheme {
-		case "https":
-			dict[kCFProxyTypeKey] = kCFProxyTypeHTTPS
-			dict[kCFStreamPropertyHTTPSProxyHost] = host
-			dict[kCFStreamPropertyHTTPSProxyPort] = port
+        switch scheme {
+        case "https":
+            dict[kCFProxyTypeKey] = kCFProxyTypeHTTPS
+            dict[kCFStreamPropertyHTTPSProxyHost] = host
+            dict[kCFStreamPropertyHTTPSProxyPort] = port
 
-			if let user, !user.isEmpty, let password, !password.isEmpty {
-				dict[kCFProxyUsernameKey] = user
-				dict[kCFProxyPasswordKey] = password
-			}
+            if let user, !user.isEmpty, let password, !password.isEmpty {
+                dict[kCFProxyUsernameKey] = user
+                dict[kCFProxyPasswordKey] = password
+            }
 
-		case "socks4":
-			dict[kCFProxyTypeKey] = kCFProxyTypeSOCKS
-			dict[kCFStreamPropertySOCKSVersion] = kCFStreamSocketSOCKSVersion4
-			dict[kCFStreamPropertySOCKSProxyHost] = host
-			dict[kCFStreamPropertySOCKSProxyPort] = port
+        case "socks4":
+            dict[kCFProxyTypeKey] = kCFProxyTypeSOCKS
+            dict[kCFStreamPropertySOCKSVersion] = kCFStreamSocketSOCKSVersion4
+            dict[kCFStreamPropertySOCKSProxyHost] = host
+            dict[kCFStreamPropertySOCKSProxyPort] = port
 
-		case "socks5":
-			dict[kCFProxyTypeKey] = kCFProxyTypeSOCKS
-			dict[kCFStreamPropertySOCKSVersion] = kCFStreamSocketSOCKSVersion5
-			dict[kCFStreamPropertySOCKSProxyHost] = host
-			dict[kCFStreamPropertySOCKSProxyPort] = port
+        case "socks5":
+            dict[kCFProxyTypeKey] = kCFProxyTypeSOCKS
+            dict[kCFStreamPropertySOCKSVersion] = kCFStreamSocketSOCKSVersion5
+            dict[kCFStreamPropertySOCKSProxyHost] = host
+            dict[kCFStreamPropertySOCKSProxyPort] = port
 
-			if let user, !user.isEmpty, let password, !password.isEmpty {
-				dict[kCFStreamPropertySOCKSUser] = user
-				dict[kCFStreamPropertySOCKSPassword] = password
-			}
+            if let user, !user.isEmpty, let password, !password.isEmpty {
+                dict[kCFStreamPropertySOCKSUser] = user
+                dict[kCFStreamPropertySOCKSPassword] = password
+            }
 
-		default:
-			return nil
-		}
+        default:
+            return nil
+        }
 
-		return dict
+        return dict
 
-	}
+    }
 }

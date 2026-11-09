@@ -28,12 +28,12 @@
 
 #import <Foundation/Foundation.h>
 #if (TARGET_IPHONE_SIMULATOR || TARGET_OS_IPHONE)
-    #import <CoreGraphics/CoreGraphics.h>
-    #if __IPHONE
-        #import <UIKit/UIKit.h>
-    #endif  // __IPHONE
+#import <CoreGraphics/CoreGraphics.h>
+#if __IPHONE
+#import <UIKit/UIKit.h>
+#endif  // __IPHONE
 #else   // !(TARGET_IPHONE_SIMULATOR || TARGET_OS_IPHONE)
-    #import <Cocoa/Cocoa.h>
+#import <Cocoa/Cocoa.h>
 #endif  // (TARGET_IPHONE_SIMULATOR || TARGET_OS_IPHONE)
 
 @protocol MBProgressHUDDelegate;
@@ -41,33 +41,33 @@
 /*
  NSProgressIndicator* indicator = [[[NSProgressIndicator alloc] initWithFrame:NSMakeRect(20, 20, 30, 30)] autorelease];
  [indicator setStyle:NSProgressIndicatorSpinningStyle];
- 
+
  https://developer.apple.com/library/mac/documentation/cocoa/conceptual/ProgIndic/Concepts/AboutProgIndic.html
- 
+
  */
 
 typedef enum {
-	/** Progress is shown using an UIActivityIndicatorView. This is the default. */
-	MBProgressHUDModeIndeterminate,
-	/** Progress is shown using a round, pie-chart like, progress view. */
-	MBProgressHUDModeDeterminate,
-	/** Progress is shown using a horizontal progress bar */
-	MBProgressHUDModeDeterminateHorizontalBar,
-	/** Progress is shown using a ring-shaped progress view. */
-	MBProgressHUDModeAnnularDeterminate,
-	/** Shows a custom view */
-	MBProgressHUDModeCustomView,
-	/** Shows only labels */
-	MBProgressHUDModeText
+    /** Progress is shown using an UIActivityIndicatorView. This is the default. */
+    MBProgressHUDModeIndeterminate,
+    /** Progress is shown using a round, pie-chart like, progress view. */
+    MBProgressHUDModeDeterminate,
+    /** Progress is shown using a horizontal progress bar */
+    MBProgressHUDModeDeterminateHorizontalBar,
+    /** Progress is shown using a ring-shaped progress view. */
+    MBProgressHUDModeAnnularDeterminate,
+    /** Shows a custom view */
+    MBProgressHUDModeCustomView,
+    /** Shows only labels */
+    MBProgressHUDModeText
 } MBProgressHUDMode;
 
 typedef enum {
-	/** Opacity animation */
-	MBProgressHUDAnimationFade,
-	/** Opacity + scale animation */
-	MBProgressHUDAnimationZoom,
-	MBProgressHUDAnimationZoomOut = MBProgressHUDAnimationZoom,
-	MBProgressHUDAnimationZoomIn
+    /** Opacity animation */
+    MBProgressHUDAnimationFade,
+    /** Opacity + scale animation */
+    MBProgressHUDAnimationZoom,
+    MBProgressHUDAnimationZoomOut = MBProgressHUDAnimationZoom,
+    MBProgressHUDAnimationZoomIn
 } MBProgressHUDAnimation;
 
 
@@ -708,19 +708,19 @@ enum {
 #else
     NSColor **_finColors;
 #endif
-    
+
     BOOL _isAnimating;
     BOOL _isFadingOut;
     NSTimer *_animationTimer;
-	NSThread *_animationThread;
-    
+    NSThread *_animationThread;
+
     NSColor *_foreColor;
     NSColor *_backColor;
     BOOL _drawsBackground;
-    
+
     BOOL _displayedWhenStopped;
     BOOL _usesThreadedAnimation;
-	
+
     // For determinate mode
     BOOL _isIndeterminate;
     double _currentValue;

@@ -9,20 +9,20 @@
 import Foundation
 
 public class Helpers {
-	
-	public class func update(delegate: BridgesConfDelegate?, _ customBridges: String?) {
-		delegate?.customBridges = customBridges?
-				.components(separatedBy: "\n")
-				.map({ $0.trimmingCharacters(in: .whitespacesAndNewlines) })
-				.filter({ !$0.isEmpty && !$0.hasPrefix("//") && !$0.hasPrefix("#") })
 
-		if delegate?.customBridges?.isEmpty ?? true {
-			if delegate?.transport == .custom {
-				delegate?.transport = .none
-			}
-		}
-		else {
-			delegate?.transport = .custom
-		}
-	}
+    public class func update(delegate: BridgesConfDelegate?, _ customBridges: String?) {
+        delegate?.customBridges = customBridges?
+            .components(separatedBy: "\n")
+            .map({ $0.trimmingCharacters(in: .whitespacesAndNewlines) })
+            .filter({ !$0.isEmpty && !$0.hasPrefix("//") && !$0.hasPrefix("#") })
+
+        if delegate?.customBridges?.isEmpty ?? true {
+            if delegate?.transport == .custom {
+                delegate?.transport = .none
+            }
+        }
+        else {
+            delegate?.transport = .custom
+        }
+    }
 }

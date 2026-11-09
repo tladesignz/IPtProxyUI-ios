@@ -10,180 +10,180 @@ import Foundation
 
 open class IpSupport {
 
-	public enum Status {
+    public enum Status {
 
-		public static let asArguments = Transport.asArguments
+        public static let asArguments = Transport.asArguments
 
-		public static let asConf = Transport.asConf
-
-
-		case dual
-		case ipV4Only
-		case ipV6Only
-		case unavailable
+        public static let asConf = Transport.asConf
 
 
-		public func torConf<T>(_ transport: Transport, _ cv: (String, String) -> T) -> [T] {
-			var conf = [T]()
-
-			if self == .ipV6Only {
-				conf.append(cv("ClientPreferIPv6ORPort", "1"))
-
-				if transport == .none {
-					// Switch off IPv4, if we're on a IPv6-only network.
-					conf.append(cv("ClientUseIPv4", "0"))
-				}
-				else {
-					// ...but not, when we're using a transport. The bridge
-					// configuration lines are what is important, then.
-					conf.append(cv("ClientUseIPv4", "1"))
-				}
-			}
-			else {
-				conf.append(cv("ClientPreferIPv6ORPort", "auto"))
-				conf.append(cv("ClientUseIPv4", "1"))
-			}
-
-			conf.append(cv("ClientUseIPv6", "1"))
-
-			return conf
-		}
-	}
-
-	public typealias Changed = (Status) -> Void
-
-	public static var shared = IpSupport()
+        case dual
+        case ipV4Only
+        case ipV6Only
+        case unavailable
 
 
-	public private(set) var status = Status.unavailable
+        public func torConf<T>(_ transport: Transport, _ cv: (String, String) -> T) -> [T] {
+            var conf = [T]()
+
+            if self == .ipV6Only {
+                conf.append(cv("ClientPreferIPv6ORPort", "1"))
+
+                if transport == .none {
+                    // Switch off IPv4, if we're on a IPv6-only network.
+                    conf.append(cv("ClientUseIPv4", "0"))
+                }
+                else {
+                    // ...but not, when we're using a transport. The bridge
+                    // configuration lines are what is important, then.
+                    conf.append(cv("ClientUseIPv4", "1"))
+                }
+            }
+            else {
+                conf.append(cv("ClientPreferIPv6ORPort", "auto"))
+                conf.append(cv("ClientUseIPv4", "1"))
+            }
+
+            conf.append(cv("ClientUseIPv6", "1"))
+
+            return conf
+        }
+    }
+
+    public typealias Changed = (Status) -> Void
+
+    public static var shared = IpSupport()
 
 
-	private var reachability: Reachability?
-
-	private var callbacks = [Changed]()
+    public private(set) var status = Status.unavailable
 
 
-	private init() {
-		NotificationCenter.default.addObserver(
-			self, selector: #selector(reachabilityChanged),
-			name: .reachabilityChanged, object: nil)
+    private var reachability: Reachability?
 
-		reachability = try? Reachability()
+    private var callbacks = [Changed]()
 
-		reachabilityChanged()
-	}
 
-	open func start(_ changed: @escaping Changed) {
-		callbacks.append(changed)
+    private init() {
+        NotificationCenter.default.addObserver(
+            self, selector: #selector(reachabilityChanged),
+            name: .reachabilityChanged, object: nil)
 
-		if reachability == nil {
-			reachability = try? Reachability()
-		}
+        reachability = try? Reachability()
 
-		try? reachability?.startNotifier()
-	}
+        reachabilityChanged()
+    }
 
-	open func stop() {
-		reachability?.stopNotifier()
+    open func start(_ changed: @escaping Changed) {
+        callbacks.append(changed)
 
-		callbacks.removeAll()
-	}
+        if reachability == nil {
+            reachability = try? Reachability()
+        }
 
-	deinit {
-		stop()
+        try? reachability?.startNotifier()
+    }
 
-		reachability = nil
-	}
+    open func stop() {
+        reachability?.stopNotifier()
 
-	@objc private func reachabilityChanged() {
-		if reachability?.connection == .unavailable {
-			status = .unavailable
-			callbacks.forEach({ $0(.unavailable) })
+        callbacks.removeAll()
+    }
 
-			return
-		}
+    deinit {
+        stop()
 
-		let (v4, v6) = getIpAddressesOfPublicInterfaces()
+        reachability = nil
+    }
 
-		let hasPublicV4 = !v4
-			.filter({ !$0.hasPrefix("127.") && !$0.hasPrefix("0.") && !$0.hasPrefix("169.254.") && !$0.hasPrefix("255.") })
-			.isEmpty
-		let hasPublicV6 = !v6
-			.filter({ $0 != "::1" && !$0.hasPrefix("fe80:") })
-			.isEmpty
+    @objc private func reachabilityChanged() {
+        if reachability?.connection == .unavailable {
+            status = .unavailable
+            callbacks.forEach({ $0(.unavailable) })
 
-		let status: Status
+            return
+        }
 
-		switch (hasPublicV4, hasPublicV6) {
-		case (true, true):
-			status = .dual
+        let (v4, v6) = getIpAddressesOfPublicInterfaces()
 
-		case (true, false):
-			status = .ipV4Only
+        let hasPublicV4 = !v4
+            .filter({ !$0.hasPrefix("127.") && !$0.hasPrefix("0.") && !$0.hasPrefix("169.254.") && !$0.hasPrefix("255.") })
+            .isEmpty
+        let hasPublicV6 = !v6
+            .filter({ $0 != "::1" && !$0.hasPrefix("fe80:") })
+            .isEmpty
 
-		case (false, true):
-			status = .ipV6Only
+        let status: Status
 
-		default:
-			status = .unavailable
-		}
+        switch (hasPublicV4, hasPublicV6) {
+        case (true, true):
+            status = .dual
 
-		self.status = status
-		callbacks.forEach({ $0(status) })
-	}
+        case (true, false):
+            status = .ipV4Only
 
-	private func getIpAddressesOfPublicInterfaces() -> ([String], [String]) {
-		var v4 = [String]()
-		var v6 = [String]()
+        case (false, true):
+            status = .ipV6Only
 
-		var ifaddrs: UnsafeMutablePointer<ifaddrs>? = nil
+        default:
+            status = .unavailable
+        }
 
-		guard getifaddrs(&ifaddrs) == 0,
-			  let firstAddr = ifaddrs
-		else {
-			return (v4, v6)
-		}
+        self.status = status
+        callbacks.forEach({ $0(status) })
+    }
 
-		for ifptr in sequence(first: firstAddr, next: { $0.pointee.ifa_next }) {
-			let ifaddr = ifptr.pointee
+    private func getIpAddressesOfPublicInterfaces() -> ([String], [String]) {
+        var v4 = [String]()
+        var v6 = [String]()
 
-			guard ifaddr.ifa_flags & UInt32(IFF_UP) != 0 else {
-				continue
-			}
+        var ifaddrs: UnsafeMutablePointer<ifaddrs>? = nil
 
-			let ifName = String(cString: ifaddr.ifa_name)
+        guard getifaddrs(&ifaddrs) == 0,
+              let firstAddr = ifaddrs
+                else {
+            return (v4, v6)
+        }
 
-			guard ifName.hasPrefix("en") || ifName.hasPrefix("pdp_ip") else {
-				continue
-			}
+        for ifptr in sequence(first: firstAddr, next: { $0.pointee.ifa_next }) {
+            let ifaddr = ifptr.pointee
 
-			let family = ifaddr.ifa_addr.pointee.sa_family
+            guard ifaddr.ifa_flags & UInt32(IFF_UP) != 0 else {
+                continue
+            }
 
-			if family == AF_INET {
-				if let address = getIpAddress(ifaddr), !address.isEmpty {
-					v4.append(address)
-				}
-			}
-			else if family == AF_INET6 {
-				if let address = getIpAddress(ifaddr), !address.isEmpty {
-					v6.append(address)
-				}
-			}
-		}
+            let ifName = String(cString: ifaddr.ifa_name)
 
-		freeifaddrs(ifaddrs)
+            guard ifName.hasPrefix("en") || ifName.hasPrefix("pdp_ip") else {
+                continue
+            }
 
-		return (v4, v6)
-	}
+            let family = ifaddr.ifa_addr.pointee.sa_family
 
-	private func getIpAddress(_ ifaddr: ifaddrs) -> String? {
-		var buffer = [CChar](repeating: 0, count: Int(NI_MAXHOST))
+            if family == AF_INET {
+                if let address = getIpAddress(ifaddr), !address.isEmpty {
+                    v4.append(address)
+                }
+            }
+            else if family == AF_INET6 {
+                if let address = getIpAddress(ifaddr), !address.isEmpty {
+                    v6.append(address)
+                }
+            }
+        }
 
-		let result = getnameinfo(
-			ifaddr.ifa_addr, socklen_t(ifaddr.ifa_addr.pointee.sa_len),
-			&buffer, socklen_t(buffer.count),
-			nil, 0, NI_NUMERICHOST)
+        freeifaddrs(ifaddrs)
 
-		return result == 0 ? String(cString: buffer) : nil
-	}
+        return (v4, v6)
+    }
+
+    private func getIpAddress(_ ifaddr: ifaddrs) -> String? {
+        var buffer = [CChar](repeating: 0, count: Int(NI_MAXHOST))
+
+        let result = getnameinfo(
+            ifaddr.ifa_addr, socklen_t(ifaddr.ifa_addr.pointee.sa_len),
+            &buffer, socklen_t(buffer.count),
+            nil, 0, NI_NUMERICHOST)
+
+        return result == 0 ? String(cString: buffer) : nil
+    }
 }
