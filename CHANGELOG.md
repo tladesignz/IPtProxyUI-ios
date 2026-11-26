@@ -1,5 +1,9 @@
 # IPtProxyUI
 
+## 6.1.1
+- Updated IPtProxy:
+  - Updated Snowflake to version 2.15.4.
+
 ## 6.1.0
 - Updated IPtProxy:
   - Updated Lyrebird to version 0.10.0.
