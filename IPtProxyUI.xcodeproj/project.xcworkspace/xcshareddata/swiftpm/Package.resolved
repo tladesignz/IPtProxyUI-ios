@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/tladesignz/IPtProxy.git",
       "state" : {
-        "revision" : "711a0ed9f5be0794814d04dc82aa9314db5b16db",
-        "version" : "5.8.1"
+        "revision" : "b7f48914e10de6a198510e843e1a7d8f56f658e5",
+        "version" : "5.9.0"
       }
     },
     {
